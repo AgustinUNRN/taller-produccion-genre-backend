@@ -1,4 +1,8 @@
 spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/taller-genre
+      uuid-representation: standard
   application:
     name: taller-produccion-genre
 springdoc:

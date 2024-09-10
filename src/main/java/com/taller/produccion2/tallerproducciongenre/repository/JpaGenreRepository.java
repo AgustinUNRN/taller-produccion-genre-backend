@@ -8,5 +8,5 @@ import java.util.UUID;
 
 public interface JpaGenreRepository extends MongoRepository<Genre, UUID> {
     //cuando se retorne UNA sola entidad, se debe retornar un Optional
-    Optional<Genre> findByName(String name);
+   // Optional<Genre> findByName(String name);
 }
