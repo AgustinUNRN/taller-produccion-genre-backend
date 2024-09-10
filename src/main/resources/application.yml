@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: taller-produccion-genre
+springdoc:
+  api-docs:
+    enabled: true
+    path: "/api-docs"
+  swagger-ui:
+    path: "/swagger-ui.html"
+    url: "/api-docs"

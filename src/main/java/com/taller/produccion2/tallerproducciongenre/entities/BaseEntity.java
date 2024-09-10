@@ -1,0 +1,15 @@
+package com.taller.produccion2.tallerproducciongenre.entities;
+
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
+import org.springframework.data.annotation.Id;
+
+import java.util.UUID;
+@Getter
+@NoArgsConstructor
+@SuperBuilder
+public class BaseEntity {
+    @Id
+    private UUID id;
+}
