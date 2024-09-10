@@ -11,12 +11,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/query-genres")
-public class QueryGenre {
+public class QueryGenreController {
     private final QueryGenreService service;
 
-    public QueryGenre(QueryGenreService service) {
+    public QueryGenreController(QueryGenreService service) {
         this.service = service;
     }
+
     @GetMapping
     public ResponseEntity<List<GenreDTO>> findAll() {
         return ResponseEntity.ok(service.findAll());

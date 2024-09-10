@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/command-genre")
-public class CommandGenre {
+public class CommandGenreController {
     private final CommandGenreService service;
 
-    public CommandGenre(CommandGenreService service) {
+    public CommandGenreController(CommandGenreService service) {
         this.service = service;
     }
 
