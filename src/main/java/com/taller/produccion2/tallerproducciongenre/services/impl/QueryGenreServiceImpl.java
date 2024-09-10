@@ -22,7 +22,6 @@ public class QueryGenreServiceImpl implements QueryGenreService {
 
     @Override
     public List<GenreDTO> findAll() {
-        System.out.println(repository.findAll().stream().map(mapper::convert).toList());
         return repository.findAll().stream().map(mapper::convert).toList();
     }
 }
