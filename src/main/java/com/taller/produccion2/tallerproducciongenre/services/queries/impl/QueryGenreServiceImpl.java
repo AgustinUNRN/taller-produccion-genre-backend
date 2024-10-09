@@ -1,8 +1,8 @@
-package com.taller.produccion2.tallerproducciongenre.services.impl;
+package com.taller.produccion2.tallerproducciongenre.services.queries.impl;
 
 import com.taller.produccion2.tallerproducciongenre.dtos.GenreDTO;
 import com.taller.produccion2.tallerproducciongenre.repository.JpaGenreRepository;
-import com.taller.produccion2.tallerproducciongenre.services.QueryGenreService;
+import com.taller.produccion2.tallerproducciongenre.services.queries.QueryGenreService;
 import com.taller.produccion2.tallerproducciongenre.utils.Mapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
