@@ -1,4 +1,4 @@
-package com.taller.produccion2.tallerproducciongenre.services;
+package com.taller.produccion2.tallerproducciongenre.services.queries;
 
 import com.taller.produccion2.tallerproducciongenre.dtos.GenreDTO;
 

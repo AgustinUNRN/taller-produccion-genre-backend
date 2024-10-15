@@ -1,13 +1,50 @@
 spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/taller-genre
+      uuid-representation: standard
+  security:
+    oauth2:
+      resource-server:
+        jwt:
+          issuer-uri: https://k8s-lia.unrn.edu.ar/keycloak/realms/videoclub05
+          jwk-set-uri: https://k8s-lia.unrn.edu.ar/keycloak/realms/videoclub05/protocol/openid-connect/certs
+      client:
+        registration:
+          keycloak:
+            authorization-grant-type: client_credentials
+            client-id: taller-produccion-backend
+            client-secret: wJ37vNetvExKFBaWVVylVVNFzjMHNiVP
+        provider:
+          keycloak:
+            token-uri: https://k8s-lia.unrn.edu.ar/keycloak/realms/videoclub05/protocol/openid-connect/token
   application:
     name: taller-produccion-genre
+
 springdoc:
+  oauth2:
+    authorization-url: https://k8s-lia.unrn.edu.ar/keycloak/realms/videoclub05/protocol/openid-connect/auth
   api-docs:
     enabled: true
     path: "/api-docs"
   swagger-ui:
     path: "/swagger-ui.html"
     url: "/api-docs"
+    oauth:
+      client-id: taller-produccion-backend
+      realm: videoclub05
+
+keycloak:
+  auth-server-url: https://k8s-lia.unrn.edu.ar/keycloak
+  realm: videoclub05
+  resource: keycloak
+  enabled: true
+  use-resources-role-mapping: false
+  authorization-grant-type: client_credentials
+  client-id: taller-produccion-backend
+  client-secret: wJ37vNetvExKFBaWVVylVVNFzjMHNiVP
+  
+
 
 server:
   port: 8085

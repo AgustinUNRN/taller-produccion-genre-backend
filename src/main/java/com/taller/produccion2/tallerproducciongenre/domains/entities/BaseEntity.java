@@ -1,4 +1,4 @@
-package com.taller.produccion2.tallerproducciongenre.entities;
+package com.taller.produccion2.tallerproducciongenre.domains.entities;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
