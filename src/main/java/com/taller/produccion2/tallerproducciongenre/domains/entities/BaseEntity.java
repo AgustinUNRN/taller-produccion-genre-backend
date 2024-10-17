@@ -3,6 +3,7 @@ package com.taller.produccion2.tallerproducciongenre.domains.entities;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
+import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 
 import java.util.UUID;
@@ -11,5 +12,5 @@ import java.util.UUID;
 @SuperBuilder
 public class BaseEntity {
     @Id
-    private UUID id;
+    private ObjectId id;
 }

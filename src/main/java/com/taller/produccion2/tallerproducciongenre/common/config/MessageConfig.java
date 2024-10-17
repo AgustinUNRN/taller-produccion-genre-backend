@@ -1,3 +1,4 @@
+/*
 package com.taller.produccion2.tallerproducciongenre.common.config;
 
 import org.springframework.context.MessageSource;
@@ -43,3 +44,4 @@ public class MessageConfig implements WebMvcConfigurer {
     }
 
 }
+*/

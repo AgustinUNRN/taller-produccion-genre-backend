@@ -21,7 +21,6 @@ public class Genre extends BaseEntity{
 
     public void validate(){
         throwExceptionIfNullOrEmpty(Objects.isNull(name) || name.isEmpty(), "El nombre es requerido");
-        throwExceptionIfNullOrEmpty(Objects.isNull(description) || name.isEmpty(), "La description es requerido");
     }
 
     private void throwExceptionIfNullOrEmpty(boolean isInvalid, String nameIsRequired) {

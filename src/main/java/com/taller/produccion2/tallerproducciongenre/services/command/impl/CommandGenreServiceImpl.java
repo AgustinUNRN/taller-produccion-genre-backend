@@ -6,6 +6,7 @@ import com.taller.produccion2.tallerproducciongenre.exceptions.NameAlreadyExistE
 import com.taller.produccion2.tallerproducciongenre.repository.JpaGenreRepository;
 import com.taller.produccion2.tallerproducciongenre.services.command.CommandGenreService;
 import com.taller.produccion2.tallerproducciongenre.utils.Mapper;
+import org.bson.types.ObjectId;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,13 +36,14 @@ public class CommandGenreServiceImpl implements CommandGenreService {
     
     @Override
     public void update(GenreDTO genreDTO) {
-        var entityInDb = repository.findById(genreDTO.id()).orElseThrow();
+        var entityInDb = repository.findById(new ObjectId(genreDTO.id())).orElseThrow();
         var entity = mapper.convert(genreDTO);
         entityInDb.updateWith(entity);
+        this.repository.save(entityInDb);
     }
 
     @Override
-    public void delete(UUID id) {
+    public void delete(ObjectId id) {
         if(!repository.existsById(id)) {
             throw new GenreNotFoundException();
         }

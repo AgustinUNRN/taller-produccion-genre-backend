@@ -35,7 +35,6 @@ public class ExceptionController {
 
     @ExceptionHandler(value = {RuntimeException.class})
     public ResponseEntity<?> runtimeException(RuntimeException ex) {
-        log.error("Error inesperado en RuntimeException", ex);
         ProblemDetail result = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
         result.setTitle("Ups, algo salio mal");
         result.setDetail("Ocurrio un inconveniente inesperado");
@@ -54,7 +53,7 @@ public class ExceptionController {
     @ExceptionHandler(value = {BadRequestException.class})
     public ResponseEntity<ProblemDetail> badRequestException(BadRequestException ex) {
         ProblemDetail result = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
-        result.setDetail(getErrorMessage(ex.getMessage()));
+        result.setDetail(ex.getMessage());
         result.setTitle("Ups, algo salio mal");
         result.setType(URI.create("https://httpstatuses.com/400"));
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(result);
@@ -64,7 +63,7 @@ public class ExceptionController {
     public ResponseEntity<String> handleValidationErrors(MethodArgumentNotValidException ex) {
         var fieldErrors = ex.getBindingResult().getFieldErrors().stream().map(FieldError::getDefaultMessage).toList();
         StringBuilder errors = new StringBuilder();
-        fieldErrors.forEach(errorKey -> errors.append(getErrorMessage(errorKey)).append(","));
+        fieldErrors.forEach(errorKey -> errors.append(ex.getMessage()).append(","));
         errors.deleteCharAt(errors.length() - 1);
         ProblemDetail result = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
         result.setDetail(errors.toString());
@@ -74,9 +73,5 @@ public class ExceptionController {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(result.toString());
     }
 
-    private String getErrorMessage(String errorKey) {
-        var message = resourceBundle.getMessage(errorKey);
-        log.error("Mensaje de error obtenido: {}", message);
-        return message;
-    }
+
 }
